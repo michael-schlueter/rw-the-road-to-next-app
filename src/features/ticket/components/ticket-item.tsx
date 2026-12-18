@@ -46,21 +46,15 @@ export default async function TicketItem({
   );
   const hasActiveSubscription = await isActiveSubscription(stripeCustomer);
 
-  const DetailButton = () => {
-    return (
-      <Button asChild size="icon" variant="outline">
-        <Link
-          prefetch
-          href={ticketPath(ticket.id)}
-          className="text-sm underline"
-        >
-          <LucideArrowUpRightFromSquare className="w-4 h-4" />
-        </Link>
-      </Button>
-    );
-  };
+  const detailButton = (
+    <Button asChild size="icon" variant="outline">
+      <Link prefetch href={ticketPath(ticket.id)} className="text-sm underline">
+        <LucideArrowUpRightFromSquare className="w-4 h-4" />
+      </Link>
+    </Button>
+  );
 
-  const EditButton = () =>
+  const editButton =
     ticket.isOwner && ticket.permissions.canUpdateTicket ? (
       <Button asChild size="icon" variant="outline">
         <Link
@@ -116,7 +110,7 @@ export default async function TicketItem({
         <div className="flex flex-col gap-y-1">
           {isDetail ? (
             <>
-              <EditButton />
+              {editButton}
               {moreMenu}
             </>
           ) : (
@@ -124,12 +118,12 @@ export default async function TicketItem({
               {ticket.private && !hasActiveSubscription ? (
                 <TicketLockButton tooltipText="You need a subscription to view private tickets" />
               ) : (
-                <DetailButton />
+                {detailButton}
               )}
               {ticket.private && !hasActiveSubscription ? (
                 <TicketLockButton tooltipText="You need a subscription to edit private tickets" />
               ) : (
-                <EditButton />
+                {editButton}
               )}
             </>
           )}

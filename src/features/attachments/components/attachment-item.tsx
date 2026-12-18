@@ -12,18 +12,18 @@ type AttachmentItemProps = {
   buttons: React.ReactNode[];
 };
 
+function AttachmentIcon({ type }: { type: string }) {
+  if (type.startsWith("image/")) {
+    return <LucideImage className="h-4 w-4" />;
+  }
+
+  return <LucideFile className="h-4 w-4" />;
+}
+
 export default function AttachmentItem({
   attachment,
   buttons,
 }: AttachmentItemProps) {
-  const AttachmentIcon = ({ type }: { type: string }) => {
-    if (type.startsWith("image/")) {
-      return <LucideImage className="h-4 w-4" />;
-    }
-
-    return <LucideFile className="h-4 w-4" />;
-  };
-
   return (
     <div className="flex justify-between items-center">
       <Link
