@@ -118,12 +118,12 @@ export default async function TicketItem({
               {ticket.private && !hasActiveSubscription ? (
                 <TicketLockButton tooltipText="You need a subscription to view private tickets" />
               ) : (
-                {detailButton}
+                detailButton
               )}
               {ticket.private && !hasActiveSubscription ? (
                 <TicketLockButton tooltipText="You need a subscription to edit private tickets" />
               ) : (
-                {editButton}
+                editButton
               )}
             </>
           )}
