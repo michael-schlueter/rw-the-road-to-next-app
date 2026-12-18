@@ -15,12 +15,11 @@ export function useActionFeedback(
   options: UseActionFeedbackOptions
 ) {
   const prevTimestamp = useRef(actionState?.timestamp);
-  const isUpdate = prevTimestamp.current !== actionState?.timestamp;
 
   useEffect(() => {
-    // Run the effect only if there is a new action state
-    if (!isUpdate) return;
     if (!actionState) return;
+    // Run the effect only if there is a new action state
+    if (prevTimestamp.current === actionState.timestamp) return;
 
     if (actionState.status === "SUCCESS") {
       // call onSuccess handler if it is provided
@@ -33,5 +32,5 @@ export function useActionFeedback(
     }
 
     prevTimestamp.current = actionState.timestamp;
-  }, [isUpdate, actionState, options]);
+  }, [actionState, options]);
 }

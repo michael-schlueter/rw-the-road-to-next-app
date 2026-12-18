@@ -54,7 +54,7 @@ export default function Pagination({
     });
   };
 
-  const PreviousButton = () => (
+  const previousButton = (
     <Button
       variant="outline"
       size="sm"
@@ -65,7 +65,7 @@ export default function Pagination({
     </Button>
   );
 
-  const NextButton = () => (
+  const nextButton = (
     <Button
       variant="outline"
       size="sm"
@@ -76,7 +76,7 @@ export default function Pagination({
     </Button>
   );
 
-  const SizeButton = () => (
+  const sizeButton = (
     <Select
       onValueChange={handleChangeSize}
       defaultValue={pagination.size.toString()}
@@ -97,9 +97,9 @@ export default function Pagination({
     <div className="flex justify-between items-center">
       <p className="text-sm text-muted-foreground">{label}</p>
       <div className="flex gap-x-2">
-        <SizeButton />
-        <PreviousButton />
-        <NextButton />
+        {sizeButton}
+        {previousButton}
+        {nextButton}
       </div>
     </div>
   );
